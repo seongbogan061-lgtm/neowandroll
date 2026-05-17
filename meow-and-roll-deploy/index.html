@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meow and Roll</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="is-login" data-scene="blue" tabindex="-1">
+    <section class="login-screen" aria-label="login">
+      <div class="login-art-frame">
+        <img
+          class="login-art"
+          src="assets/login-score-screen.png"
+          alt="Meow and Roll 로그인 화면"
+          width="1672"
+          height="941"
+        />
+        <button class="login-button" id="loginButton" type="button" aria-label="게임 시작">
+          <img src="assets/start-icon.png" alt="" width="420" height="420" />
+        </button>
+      </div>
+    </section>
+
+    <main class="app-shell">
+      <header class="top-bar" aria-label="Meow and Roll controls">
+        <div class="brand">
+          <img
+            class="brand-logo"
+            src="assets/meow-roll-logo.png"
+            alt="Meow and Roll"
+            width="1071"
+            height="926"
+          />
+          <h1 class="sr-only">Meow and Roll</h1>
+        </div>
+
+        <section class="game-toolbar" aria-label="practice controls">
+          <button class="back-button" id="backButton" type="button" aria-label="시작 화면으로 돌아가기">
+            <span aria-hidden="true">←</span>
+          </button>
+          <button class="key-help-button" id="keyHelpButton" type="button" aria-label="키설명 보기">
+            <img class="drum-icon" src="assets/key-help-drum.png" alt="" width="1254" height="1254" />
+          </button>
+          <button class="start-button" id="playButton" type="button">자유연습시작</button>
+          <div class="difficulty-switcher" aria-label="difficulty">
+            <button class="difficulty-chip active" type="button" data-difficulty="easy">쉬움</button>
+            <button class="difficulty-chip" type="button" data-difficulty="normal">보통</button>
+            <button class="difficulty-chip" type="button" data-difficulty="hard">어려움</button>
+          </div>
+        </section>
+      </header>
+
+      <section class="practice-stage" aria-label="drum practice game">
+        <div class="scene-backdrop" aria-hidden="true"></div>
+
+        <div class="score-strip" aria-live="polite">
+          <div>
+            <strong id="scoreValue">0</strong>
+            <span>성공</span>
+          </div>
+          <div>
+            <strong id="comboValue">0</strong>
+            <span>콤보</span>
+          </div>
+          <div>
+            <strong id="accuracyValue">100%</strong>
+            <span>정확도</span>
+          </div>
+          <div>
+            <strong id="judgementValue">READY</strong>
+            <span>판정</span>
+          </div>
+        </div>
+
+        <section class="note-highway" aria-label="rhythm lane">
+          <div class="arcade-header" aria-hidden="true">
+            <div class="life-gauge">
+              <span id="lifeFill"></span>
+            </div>
+            <div class="stage-badge">
+              <span>STAGE</span>
+              <strong id="stageLabel">EASY</strong>
+            </div>
+          </div>
+          <div class="lanes" id="lanes">
+            <div class="lane" data-drum="kick" data-key="SPC"></div>
+            <div class="lane" data-drum="snare" data-key="V"></div>
+            <div class="lane" data-drum="hihat" data-key="T/F"></div>
+            <div class="lane" data-drum="tom1" data-key="G"></div>
+            <div class="lane" data-drum="tom2" data-key="H"></div>
+            <div class="lane" data-drum="floor" data-key="N"></div>
+            <div class="lane" data-drum="crash" data-key="K"></div>
+            <div class="lane" data-drum="ride" data-key="J"></div>
+          </div>
+          <div class="hit-line" aria-hidden="true"></div>
+        </section>
+
+        <section class="kit-area" aria-label="virtual drum kit">
+          <button class="drum-pad cymbal crash" type="button" data-drum="crash" aria-label="크래시 K">
+            <span>K</span>
+            <em>크래시</em>
+          </button>
+          <button class="drum-pad cymbal ride" type="button" data-drum="ride" aria-label="라이드 J">
+            <span>J</span>
+            <em>라이드</em>
+          </button>
+          <button class="drum-pad drum tom1" type="button" data-drum="tom1" aria-label="탐 1 G">
+            <span>G</span>
+            <em>탐 1</em>
+          </button>
+          <button class="drum-pad drum tom2" type="button" data-drum="tom2" aria-label="탐 2 H">
+            <span>H</span>
+            <em>탐 2</em>
+          </button>
+          <button class="drum-pad drum snare" type="button" data-drum="snare" aria-label="스네어 V">
+            <span>V</span>
+            <em>스네어</em>
+          </button>
+          <button class="drum-pad drum floor" type="button" data-drum="floor" aria-label="플로어탐 N">
+            <span>N</span>
+            <em>플로어</em>
+          </button>
+          <button class="drum-pad drum kick" type="button" data-drum="kick" aria-label="킥 Space">
+            <span>SPC</span>
+            <em>킥</em>
+          </button>
+          <button class="drum-pad hihat" type="button" data-drum="hihat" aria-label="하이햇 T 또는 F">
+            <span>T/F</span>
+            <em>하이햇</em>
+          </button>
+        </section>
+
+        <section class="bottom-console" aria-label="customize practice">
+          <div class="scene-tabs" aria-label="backgrounds">
+            <button class="scene-tab active" type="button" data-scene="blue">
+              <span class="swatch blue-swatch" aria-hidden="true"></span>
+              BLUE
+            </button>
+            <button class="scene-tab" type="button" data-scene="yellow">
+              <span class="swatch yellow-swatch" aria-hidden="true"></span>
+              YELLOW
+            </button>
+          </div>
+
+          <div class="kit-map" aria-label="keyboard map">
+            <kbd>Space</kbd><span>Kick</span>
+            <kbd>V</kbd><span>Snare</span>
+            <kbd>T/F</kbd><span>Hat</span>
+            <kbd>G</kbd><span>Tom 1</span>
+            <kbd>H</kbd><span>Tom 2</span>
+            <kbd>N</kbd><span>Floor</span>
+            <kbd>K</kbd><span>Crash</span>
+            <kbd>J</kbd><span>Ride</span>
+          </div>
+        </section>
+      </section>
+    </main>
+    <section class="key-modal" id="keyModal" aria-label="키설명" hidden>
+      <div class="key-modal-panel">
+        <button class="key-back-button" id="keyBackButton" type="button" aria-label="키설명 닫기">
+          <span aria-hidden="true">←</span>
+        </button>
+        <img
+          class="key-map-image"
+          src="assets/key-settings.png"
+          alt="드럼 키 설정: K 크래시, J 라이드, T/F 하이햇, G/H 탐, V 스네어, N 플로어, SPC 킥"
+          width="1254"
+          height="1254"
+        />
+      </div>
+    </section>
+    <script src="script.js"></script>
+  </body>
+</html>
